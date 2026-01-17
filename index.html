@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Madam Ji ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to top, #ff4d6d, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    transition: background 1s ease;
+}
+
+.card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 26px;
+    padding: 22px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+}
+
+.kitty {
+    font-size: 70px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-size: 1em;
+    margin: 6px;
+    cursor: pointer;
+}
+
+.yes { background: #ff2f73; color: white; }
+.no  { background: white; color: #ff2f73; }
+
+.fall {
+    position: absolute;
+    top: -30px;
+    font-size: 26px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ONLINE ROMANTIC MUSIC -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/03/15/audio_7a0fa68caa.mp3?filename=bangla-soft-love-141047.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div class="kitty">🎀🐱💖</div>
+
+    <h2>Welcome Madam Ji ❤️</h2>
+
+    <p id="msg">
+        Touch the screen once…<br>
+        and let the heart speak 💕
+    </p>
+
+    <div id="buttons">
+        <button class="yes" onclick="yesAnswer()">YES 💖</button>
+        <button class="no" onclick="noAnswer()">NO 🌙</button>
+    </div>
+
+    <p style="font-size:13px;margin-top:10px;">
+        💗 music will start automatically
+    </p>
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+/* PLAY MUSIC ON FIRST TOUCH */
+document.body.addEventListener("click", () => {
+    music.play().catch(()=>{});
+}, { once: true });
+
+/* LOAD SAVED */
+window.onload = () => {
+    const saved = localStorage.getItem("loveChoice");
+    if (saved === "yes") showDay(false);
+    if (saved === "no") showNight(false);
+};
+
+function yesAnswer() {
+    localStorage.setItem("loveChoice","yes");
+    showDay(true);
+}
+
+function noAnswer() {
+    localStorage.setItem("loveChoice","no");
+    showNight(true);
+}
+
+function showDay(play){
+    if(play) music.play().catch(()=>{});
+    document.body.style.background =
+      "linear-gradient(to top,#ff4d6d,#ff9a9e)";
+    document.getElementById("msg").innerHTML =
+      "☀️ Day began with your YES 💖<br><br>You are my sunshine.";
+    startFall("💖",400);
+    document.getElementById("buttons").style.display="none";
+}
+
+function showNight(play){
+    if(play) music.play().catch(()=>{});
+    document.body.style.background =
+      "linear-gradient(to top,#0f2027,#203a43,#2c5364)";
+    document.getElementById("msg").innerHTML =
+      "🌙 Night came quietly…<br><br>But respect stayed forever.";
+    startFall("⭐",600);
+    document.getElementById("buttons").style.display="none";
+}
+
+function startFall(symbol,time){
+    setInterval(()=>{
+        const e=document.createElement("div");
+        e.className="fall";
+        e.innerHTML=symbol;
+        e.style.left=Math.random()*100+"vw";
+        e.style.animationDuration="6s";
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(),6000);
+    },time);
+}
+</script>
+
+</body>
+</html>
